@@ -180,7 +180,25 @@ root_mount() {
     fi
 
     mkdir -p "$MNT" </dev/null
-    if ! mount -o rw "/dev/mapper/$MAPPER" "$MNT" </dev/null; then
+
+    local target_uid target_gid fstype mount_opts
+    target_uid="${PKEXEC_UID:-$(id -u </dev/null)}"
+    target_gid="$(id -g "$target_uid" </dev/null 2>/dev/null || id -g </dev/null)"
+    fstype="$(blkid -o value -s TYPE "/dev/mapper/$MAPPER" </dev/null 2>/dev/null || lsblk -rn -o FSTYPE "/dev/mapper/$MAPPER" </dev/null 2>/dev/null | head -n1 || true)"
+
+    case "$fstype" in
+        ntfs|ntfs3)
+            mount_opts="rw,uid=${target_uid},gid=${target_gid},dmask=0022,fmask=0133,iocharset=utf8,windows_names"
+            ;;
+        exfat|vfat)
+            mount_opts="rw,uid=${target_uid},gid=${target_gid},dmask=0022,fmask=0133"
+            ;;
+        *)
+            mount_opts="rw"
+            ;;
+    esac
+
+    if ! mount -o "$mount_opts" "/dev/mapper/$MAPPER" "$MNT" </dev/null; then
         root_cleanup_partial "$nbd" "$MAPPER" "$MNT" "$UNIT" </dev/null
         echo "Failed to mount decrypted filesystem read-write. If NTFS is marked dirty from an unsafe shutdown, repair it with chkdsk in Windows first." >&2
         exit 1
