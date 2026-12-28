@@ -15,6 +15,8 @@ cachyos-setup/
 ├── fish/
 │   └── config.fish                  # -> ~/.config/fish/config.fish (symlink)
 └── system/
+    ├── modprobe.d/
+    │   └── amdgpu.conf              # -> /etc/modprobe.d/amdgpu.conf (root-owned copy)
     └── modules-load.d/
         └── xpad.conf                # -> /etc/modules-load.d/xpad.conf (root-owned copy)
 ```
@@ -50,6 +52,9 @@ Existing non-symlink files at symlink targets are backed up to `<file>.bak.<time
 
 ### `xpad` kernel module
 - Copies `system/modules-load.d/xpad.conf` to `/etc/modules-load.d/xpad.conf` (root-owned copy, not a symlink) and loads `xpad`.
+
+### `amdgpu` modprobe option
+- Copies `system/modprobe.d/amdgpu.conf` (`options amdgpu cwsr_enable=0`) to `/etc/modprobe.d/amdgpu.conf` (root-owned copy). Takes effect after reboot (or initramfs rebuild if `amdgpu` is loaded early).
 
 ## Pushing updates
 

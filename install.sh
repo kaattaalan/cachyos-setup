@@ -85,9 +85,10 @@ fi
 if [[ "$INSTALL_SYSTEM" -eq 1 ]]; then
     install_system_file "$REPO_DIR/system/modules-load.d/xpad.conf" "/etc/modules-load.d/xpad.conf"
     sudo modprobe xpad 2>/dev/null || true
+    install_system_file "$REPO_DIR/system/modprobe.d/amdgpu.conf" "/etc/modprobe.d/amdgpu.conf"
     # Enable NumLock on the Plasma Login greeter screen too, if plasmalogin is installed
     if [[ -d /var/lib/plasmalogin ]]; then
-        sudo install -d -o plasmalogin -g plasmalogin -m 755 /var/lib/plasmalogin/.config
+        sudo install -d -o plasmalogin -g plasmalogin -m 750 /var/lib/plasmalogin/.config
         sudo -u plasmalogin kwriteconfig6 --file /var/lib/plasmalogin/.config/kcminputrc --group Keyboard --key NumLock 0 2>/dev/null || true
         echo "Set NumLock=0 for plasmalogin greeter"
     fi
