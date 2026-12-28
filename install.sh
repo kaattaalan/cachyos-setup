@@ -75,6 +75,9 @@ link_file "$REPO_DIR/bitlk-vhd/bitlocker-vhd.desktop" "$HOME/.local/share/kio/se
 # Fish shell config (disables greeting/fastfetch splash)
 link_file "$REPO_DIR/fish/config.fish" "$HOME/.config/fish/config.fish"
 
+# Antigravity global rule (reminds future sessions to track tweaks in this repo)
+link_file "$REPO_DIR/gemini/GEMINI.md" "$HOME/.gemini/config/GEMINI.md"
+
 # KDE NumLock on login (sets only Keyboard/NumLock so device-specific input settings stay untouched)
 if command -v kwriteconfig6 >/dev/null 2>&1; then
     kwriteconfig6 --file kcminputrc --group Keyboard --key NumLock 0

@@ -14,6 +14,8 @@ cachyos-setup/
 │   └── bitlocker-vhd.desktop        # -> ~/.local/share/kio/servicemenus/bitlocker-vhd.desktop (symlink)
 ├── fish/
 │   └── config.fish                  # -> ~/.config/fish/config.fish (symlink)
+├── gemini/
+│   └── GEMINI.md                    # -> ~/.gemini/config/GEMINI.md (symlink)
 └── system/
     ├── modprobe.d/
     │   └── amdgpu.conf              # -> /etc/modprobe.d/amdgpu.conf (root-owned copy)
@@ -55,6 +57,9 @@ Existing non-symlink files at symlink targets are backed up to `<file>.bak.<time
 
 ### `amdgpu` modprobe option
 - Copies `system/modprobe.d/amdgpu.conf` (`options amdgpu cwsr_enable=0`) to `/etc/modprobe.d/amdgpu.conf` (root-owned copy). Takes effect after reboot (or initramfs rebuild if `amdgpu` is loaded early).
+
+### Antigravity global rule
+- Symlinks `gemini/GEMINI.md` to `~/.gemini/config/GEMINI.md` so future agent sessions remember this repo and its conventions.
 
 ## Pushing updates
 
