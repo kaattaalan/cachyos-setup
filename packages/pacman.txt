@@ -1,0 +1,6 @@
+# Packages installed via pacman --needed during bootstrap.
+# Lines starting with # and blank lines are ignored.
+cryptsetup
+kdialog
+libnotify
+qemu-img

@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Service
+MimeType=application/x-vhd-disk;application/x-vhdx-disk;
+Actions=mountBitlk;unmountBitlk;
+X-KDE-Submenu=BitLocker VHD
+
+[Desktop Action mountBitlk]
+Name=Mount (Read-Write)
+Icon=drive-harddisk-encrypted
+Exec=/usr/bin/sh -c 'exec "$HOME/.local/bin/bitlk-vhd.sh" mount "$1"' _ %f
+
+[Desktop Action unmountBitlk]
+Name=Unmount
+Icon=media-eject
+Exec=/usr/bin/sh -c 'exec "$HOME/.local/bin/bitlk-vhd.sh" unmount "$1"' _ %f
